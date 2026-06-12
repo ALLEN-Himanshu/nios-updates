@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NIOS Official Updates Hub</title>
+    <style>
+      :root {
+        --ink: #202124;
+        --muted: #5f6368;
+        --paper: #f7f7f2;
+        --line: #dedbd1;
+        --teal: #0f514f;
+        --deep: #0f3838;
+        --amber: #ffd166;
+        --red: #b24c35;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid #d9d7cd;
+        background: var(--deep);
+        color: white;
+      }
+
+      .hero::before {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background:
+          linear-gradient(90deg, rgb(15 56 56 / 0.93), rgb(15 56 56 / 0.68)),
+          url("nios-study-desk.png") center / cover no-repeat;
+      }
+
+      .wrap {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        min-height: 660px;
+        grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+        align-items: center;
+        gap: 32px;
+        padding: 40px 0;
+      }
+
+      .tag {
+        display: inline-flex;
+        border: 1px solid rgb(255 255 255 / 0.25);
+        border-radius: 6px;
+        background: rgb(255 255 255 / 0.1);
+        padding: 9px 12px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin-top: 24px;
+        font-size: clamp(40px, 7vw, 72px);
+        line-height: 1.05;
+      }
+
+      .lead {
+        max-width: 650px;
+        margin-top: 20px;
+        color: rgb(255 255 255 / 0.86);
+        font-size: 18px;
+        line-height: 1.7;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        border-radius: 6px;
+        padding: 12px 18px;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .primary {
+        background: var(--amber);
+        color: #1e1e1e;
+      }
+
+      .secondary {
+        border: 1px solid rgb(255 255 255 / 0.3);
+        background: rgb(255 255 255 / 0.1);
+        color: white;
+      }
+
+      .signal {
+        border: 1px solid rgb(255 255 255 / 0.22);
+        border-radius: 8px;
+        background: rgb(255 255 255 / 0.96);
+        color: var(--ink);
+        padding: 16px;
+        box-shadow: 0 24px 60px rgb(0 0 0 / 0.22);
+      }
+
+      .signal-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 16px;
+      }
+
+      .eyebrow {
+        color: var(--red);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .signal h2,
+      .section h2 {
+        margin-top: 8px;
+        font-size: 28px;
+      }
+
+      .pill {
+        align-self: start;
+        border-radius: 6px;
+        background: #e7f1ef;
+        color: var(--teal);
+        padding: 8px 12px;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .stack {
+        display: grid;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .card {
+        display: block;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+        padding: 16px;
+      }
+
+      .card:hover,
+      .source:hover,
+      .link:hover {
+        border-color: var(--teal);
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: #6b5b2f;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .card h3 {
+        margin-top: 8px;
+        font-size: 18px;
+      }
+
+      .card p,
+      .section p,
+      .notice p {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .sources {
+        border-bottom: 1px solid var(--line);
+        background: white;
+      }
+
+      .source-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        padding: 20px 0;
+      }
+
+      .source {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fbfaf6;
+        padding: 16px;
+      }
+
+      .source strong,
+      .status {
+        color: var(--teal);
+      }
+
+      .section {
+        padding: 44px 0;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 32px;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .notices {
+        background: #eef5f4;
+      }
+
+      .notice-grid {
+        display: grid;
+        grid-template-columns: 1fr 0.72fr;
+        gap: 32px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .notice-list {
+        margin: 24px 0 0;
+        border: 1px solid #cbd7d5;
+        border-radius: 8px;
+        background: white;
+        list-style: none;
+        padding: 0;
+      }
+
+      .notice {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 16px;
+        padding: 16px;
+      }
+
+      .notice + .notice {
+        border-top: 1px solid #cbd7d5;
+      }
+
+      time {
+        color: var(--teal);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .aside {
+        border: 1px solid #cbd7d5;
+        border-radius: 8px;
+        background: white;
+        padding: 20px;
+      }
+
+      .quick {
+        display: grid;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 12px 14px;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .note {
+        margin-top: 20px;
+        border-radius: 6px;
+        background: #fff5df;
+        padding: 14px;
+        color: #6b4b00;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .content-grid,
+        .notice-grid,
+        .source-grid,
+        .service-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-grid {
+          min-height: auto;
+          padding: 56px 0 32px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .notice {
+          grid-template-columns: 1fr;
+        }
+
+        .section-head {
+          align-items: start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="tag">Official NIOS sources checked 12 June 2026</div>
+            <h1>NIOS official updates in one clean view</h1>
+            <p class="lead">
+              A source-linked dashboard for latest NIOS notices, result status,
+              admissions, exam fee registration, and learner service shortcuts.
+            </p>
+            <div class="actions">
+              <a class="button primary" href="https://sdmis.nios.ac.in/registration/home-notifications" target="_blank" rel="noopener noreferrer">View official notices</a>
+              <a class="button secondary" href="https://results.nios.ac.in/" target="_blank" rel="noopener noreferrer">Check results</a>
+            </div>
+          </div>
+
+          <div class="signal">
+            <div class="signal-head">
+              <div>
+                <p class="eyebrow">Latest official signal</p>
+                <h2>Public exam result notice</h2>
+              </div>
+              <span class="pill">New</span>
+            </div>
+            <div class="stack">
+              <a class="card" href="https://sdmis.nios.ac.in/registration/home-notifications" target="_blank" rel="noopener noreferrer">
+                <div class="meta"><span>Latest result notice</span><span>|</span><span>05 June 2026</span></div>
+                <h3>Senior Secondary public examination result declared</h3>
+                <p>NIOS listed a notification for declaration of Public Examination results held in April/May 2026 for Senior Secondary courses.</p>
+              </a>
+              <a class="card" href="https://results.nios.ac.in/" target="_blank" rel="noopener noreferrer">
+                <div class="meta"><span>Results portal</span><span>|</span><span>04 June 2026</span></div>
+                <h3>Sr Secondary April/May 2026 result available</h3>
+                <p>The official Results portal shows the Sr Secondary public examination result for April/May 2026.</p>
+              </a>
+              <a class="card" href="https://sdmis.nios.ac.in/registration/exam" target="_blank" rel="noopener noreferrer">
+                <div class="meta"><span>Exam fee</span><span>|</span><span>21 May 2026</span></div>
+                <h3>October 2026 public exam fee registration is available</h3>
+                <p>The NIOS SDMIS exam fee page points learners to the October 2026 Secondary and Senior Secondary exam fee flow.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sources">
+        <div class="wrap source-grid">
+          <a class="source" href="https://sdmis.nios.ac.in/" target="_blank" rel="noopener noreferrer"><strong>NIOS SDMIS</strong><p>Admissions, exam fee, learner services</p></a>
+          <a class="source" href="https://sdmis.nios.ac.in/registration/home-notifications" target="_blank" rel="noopener noreferrer"><strong>Official notifications</strong><p>Dated NIOS notices</p></a>
+          <a class="source" href="https://results.nios.ac.in/" target="_blank" rel="noopener noreferrer"><strong>NIOS Results</strong><p>Declared result entries</p></a>
+        </div>
+      </section>
+
+      <section class="wrap section content-grid">
+        <div>
+          <p class="eyebrow">Current services</p>
+          <h2>What learners can act on now</h2>
+          <p>These items are taken from reachable NIOS SDMIS and Results pages. Always confirm eligibility, fee, and document requirements on the official page before submitting anything.</p>
+        </div>
+        <div class="service-grid">
+          <a class="card" href="https://sdmis.nios.ac.in/registration/index?block_code=11&stream_code=1" target="_blank" rel="noopener noreferrer"><p class="status">Registration page active</p><h3>Stream 1 Academic Admission</h3><p>Secondary and Senior Secondary registration is available from the NIOS SDMIS admission flow.</p></a>
+          <a class="card" href="https://sdmis.nios.ac.in/registration/index?block_code=31&stream_code=3" target="_blank" rel="noopener noreferrer"><p class="status">Block 1 - 2026</p><h3>On-Demand Admission</h3><p>The on-demand Secondary and Senior Secondary registration form is active on SDMIS.</p></a>
+          <a class="card" href="https://sdmis.nios.ac.in/registration/exam" target="_blank" rel="noopener noreferrer"><p class="status">Payment flow available</p><h3>October 2026 Exam Fee</h3><p>Learners can proceed with a valid 12-digit enrollment number.</p></a>
+          <a class="card" href="https://results.nios.ac.in/" target="_blank" rel="noopener noreferrer"><p class="status">Sr Secondary declared</p><h3>Public Exam Results</h3><p>The official NIOS Results portal has the April/May 2026 Sr Secondary result entry.</p></a>
+        </div>
+      </section>
+
+      <section class="notices">
+        <div class="wrap section notice-grid">
+          <div>
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Official notification list</p>
+                <h2>Latest dated notices</h2>
+              </div>
+              <a class="button" href="https://sdmis.nios.ac.in/registration/home-notifications" target="_blank" rel="noopener noreferrer" style="border:1px solid var(--teal); color:var(--teal)">Open full NIOS list</a>
+            </div>
+            <ol class="notice-list">
+              <li class="notice"><time>05-06-2026</time><p>Result declaration of Public Exams held in April/May 2026 for Senior Secondary Courses.</p></li>
+              <li class="notice"><time>26-05-2026</time><p>ODE Secondary result declaration for exams held from 16 March to 31 March 2026.</p></li>
+              <li class="notice"><time>25-05-2026</time><p>ODE Senior Secondary result declaration for exams held from 16 March to 31 March 2026.</p></li>
+              <li class="notice"><time>21-05-2026</time><p>Examination fee payment notification for October 2026 Public Exams.</p></li>
+              <li class="notice"><time>15-05-2026</time><p>Priced publication list for NIOS self-learning material.</p></li>
+              <li class="notice"><time>14-05-2026</time><p>On-Demand Examination datesheet for April 2026 session, June to September 2026.</p></li>
+              <li class="notice"><time>12-05-2026</time><p>OBE result declaration notification for Admission Year 2025, Exam Year 2026.</p></li>
+            </ol>
+          </div>
+
+          <aside class="aside">
+            <p class="eyebrow">Quick access</p>
+            <h2>Official links</h2>
+            <div class="quick">
+              <a class="link" href="https://sdmis.nios.ac.in/registration/home-notifications" target="_blank" rel="noopener noreferrer"><span>All notifications</span><span>-&gt;</span></a>
+              <a class="link" href="https://sdmis.nios.ac.in/registration/index?block_code=11&stream_code=1" target="_blank" rel="noopener noreferrer"><span>Academic admission</span><span>-&gt;</span></a>
+              <a class="link" href="https://sdmis.nios.ac.in/registration/index?block_code=31&stream_code=3" target="_blank" rel="noopener noreferrer"><span>On-demand admission</span><span>-&gt;</span></a>
+              <a class="link" href="https://sdmis.nios.ac.in/registration/exam" target="_blank" rel="noopener noreferrer"><span>Exam fee payment</span><span>-&gt;</span></a>
+              <a class="link" href="https://results.nios.ac.in/" target="_blank" rel="noopener noreferrer"><span>Check results</span><span>-&gt;</span></a>
+              <a class="link" href="https://www.nios.ac.in/" target="_blank" rel="noopener noreferrer"><span>NIOS main website</span><span>-&gt;</span></a>
+            </div>
+            <p class="note">This page summarizes NIOS-controlled sources for convenience. The linked NIOS pages remain the final authority for dates, fees, eligibility, and result actions.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
